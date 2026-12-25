@@ -8,7 +8,7 @@ import asyncio
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel
 
-from ..sources import get_source, enabled_names, is_enabled
+from ..sources import get_source, source_names, enabled_names, is_enabled
 
 router = APIRouter(prefix="/api/preview", tags=["preview"])
 
@@ -37,6 +37,8 @@ async def preview(q: str, source: str = "all"):
         if get_source(source) and not is_enabled(source):
             raise HTTPException(400, f"來源 {source} 已停用（設定頁可重新啟用）")
         mods = [m for m in [get_source(source)] if m]
+        if not mods:
+            raise HTTPException(400, f"unknown source: {source!r} (expected: all, {', '.join(source_names())})")
     results = await asyncio.gather(
         *(m.search(q) for m in mods), return_exceptions=True
     )

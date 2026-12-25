@@ -92,8 +92,9 @@ if STATIC_DIR.is_dir():
     async def spa(full_path: str):
         if full_path.startswith("api"):
             raise HTTPException(status_code=404)
-        file = STATIC_DIR / full_path
-        if full_path and file.is_file():
+        # 解析後必須仍在 STATIC_DIR 內，否則 ../data/settings.json 之類的路徑會被讀走
+        file = (STATIC_DIR / full_path).resolve()
+        if file.is_relative_to(STATIC_DIR) and file.is_file():
             return FileResponse(file)
         return FileResponse(STATIC_DIR / "index.html", headers=_NO_CACHE)
 else:
