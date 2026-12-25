@@ -6,7 +6,7 @@ from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 
 from .config import settings
-from . import runtime_settings
+from . import __version__, runtime_settings
 from .api import (
     preview, metadata as metadata_api, sources as sources_api,
     settings as settings_api, image, export,
@@ -15,7 +15,7 @@ from .api import (
 app = FastAPI(
     title="JAV Metadata Syncer",
     description="多來源成人影片 metadata 服務（javbus / javtrailers / missav），統一 canonical JSON、圖片代理。",
-    version="1.0.0",
+    version=__version__,
 )
 
 
@@ -53,6 +53,11 @@ def _load_overrides() -> None:
 @app.get("/api/health")
 def health():
     return {"status": "ok"}
+
+
+@app.get("/api/version")
+def version():
+    return {"name": "jav-metadata-syncer", "version": f"v{__version__}"}
 
 
 # ─── MCP server（Streamable HTTP, /mcp）───────────────────────────────

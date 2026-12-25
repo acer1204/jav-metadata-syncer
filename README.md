@@ -284,6 +284,18 @@ list_sources / preview_search / metadata_search / metadata_by_id / get_settings 
 
 本服務額外提供：`generate_movie_nfo_api`、`export_movie_files`（回傳二進位的 export.zip / 圖片代理不暴露為 tool）。
 
+## 版本
+
+版本號格式為 `vX.YY.ZZ`：
+
+| 位置 | 什麼時候改 | 例子 |
+|---|---|---|
+| 末 2 碼 | 小更新、錯誤或安全性修正 | `v1.01.02` → `v1.01.03` |
+| 中間 2 碼 | 新增功能 | `v1.01.02` → `v1.02.00` |
+| 第 1 碼 | 大幅調整，可能不相容舊版 | `v1.01.02` → `v2.00.00` |
+
+執行中的版本可在設定頁標題旁或 `GET /api/version` 查看。版本號只定義在 `backend/app/__init__.py`，發版時改這裡並建立同名的 git tag。
+
 ## 免責聲明
 
 本工具僅供**個人媒體庫整理**用途，metadata 版權屬原網站所有。請遵守當地法律與來源網站的使用條款。

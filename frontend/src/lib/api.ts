@@ -87,6 +87,7 @@ export function proxyImage(url: string | null | undefined, crop?: "cover"): stri
 
 export const Api = {
   health: () => api.get<{ status: string }>("/health").then(r => r.data),
+  version: () => api.get<{ name: string; version: string }>("/version").then(r => r.data),
   sources: () => api.get<SourceStatus[]>("/sources").then(r => r.data),
   preview: (q: string, source = "all") =>
     api.get<PreviewItem[]>("/preview", { params: { q, source } }).then(r => r.data),
