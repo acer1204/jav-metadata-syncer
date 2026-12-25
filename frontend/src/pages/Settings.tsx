@@ -7,6 +7,7 @@ export default function Settings() {
   const [enabled, setEnabled] = useState<string[]>([]);
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState("");
+  const [version, setVersion] = useState("");
 
   async function reload() {
     const s = await Api.getSettings();
@@ -14,7 +15,10 @@ export default function Settings() {
     setEnabled(s.enabled_sources);
     setSources(await Api.sources());
   }
-  useEffect(() => { reload().catch(() => setMsg("無法讀取目前設定")); }, []);
+  useEffect(() => {
+    reload().catch(() => setMsg("無法讀取目前設定"));
+    Api.version().then(v => setVersion(v.version)).catch(() => {});
+  }, []);
 
   async function save() {
     setBusy(true); setMsg("");
@@ -38,7 +42,9 @@ export default function Settings() {
     <div style={{ maxWidth: 720, margin: "0 auto", padding: "32px 24px" }}>
       <header style={{ marginBottom: 24, display: "flex", justifyContent: "space-between", alignItems: "center" }}>
         <div>
-          <h1 style={{ margin: 0, fontSize: 24 }}>⚙️ 設定</h1>
+          <h1 style={{ margin: 0, fontSize: 24 }}>
+            ⚙️ 設定 <span style={{ fontSize: 13, fontWeight: 400, color: "#8b949e" }}>{version}</span>
+          </h1>
           <p style={{ color: "#8b949e", marginTop: 4 }}>
             修改後寫進 <code>data/settings.json</code>,重啟也不會掉
           </p>
